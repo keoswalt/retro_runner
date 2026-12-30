@@ -58,6 +58,10 @@ export function RetroList({ retros, localUserIds, onCreate, onOpen, onJoin, onDe
     onJoin(t);
   }
 
+  const newestFirst = [...retros].sort(
+    (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)
+  );
+
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
@@ -212,7 +216,7 @@ export function RetroList({ retros, localUserIds, onCreate, onOpen, onJoin, onDe
 
         {/* Retro List */}
         <div className="space-y-3">
-          {retros.map((retro) => {
+          {newestFirst.map((retro) => {
             const myUserId = localUserIds[retro.id];
             const myParticipant = myUserId
               ? retro.participants.find((p) => p.id === myUserId)
